@@ -1,0 +1,53 @@
+{
+  "axioms": {
+    "Erdos122.erdos_122_dedekindPsi": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos122.erdos_122_inverted_sigma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos122.erdos_122_inverted_totient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos122.erdos_122_sigma": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos122.erdos_122_sigma_k": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos122.erdos_122_totient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos122.master_window_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compile_seconds": 110.073,
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_ro": true,
+  "memcap_gb": 4.0,
+  "module": "Erdos122",
+  "olean_sha256": "ca1f21aa4240ac9157248f2d8c4a75e0f70517d5fb025c06e3d764450c9f4363",
+  "replay": true,
+  "replay_fresh": false,
+  "replay_output": "replaying Erdos122",
+  "replay_seconds": 33.748,
+  "source": "lean/Erdos122.lean",
+  "source_sha256": "125f1a533fcafc363d2189c442559be29fa0ce644c55cbab306dabd7e599c338",
+  "status": "PASS",
+  "toolchain_hashes_match": true
+}
