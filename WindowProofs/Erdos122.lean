@@ -1,36 +1,15 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.Data.Nat.Totient
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Sqrt
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Algebra.GCDMonoid.Finset
-import Mathlib.Tactic
+module
 
-/-!
-# Erdős Problem #122: Complete Elementary Resolution for `φ`, `σ`, and Bounded-Convolution Functions
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Tactic
 
-Proves unconditionally in unmodified stock Lean `4.33.1` (zero `sorry`, zero custom axioms,
-zero `native_decide`, zero PNT/Chebyshev):
-
-1. Explicit monotone diverging pure-`Nat` witness `FUp x := (Finset.Iic x).sup F0` with
-   `F0 x := x / M x` and `M x := max 2 (Nat.sqrt (Nat.sqrt (Nat.log 2 x / 2)))`.
-   Satisfies `Monotone FUp`, `Tendsto FUp atTop atTop` (no `1/x` loophole),
-   `F0 x ≤ FUp x ≤ 2 * x / M x`, `FUp n / φ(n) → 0` on natural density 1, and
-   `FUp n / σ(n) → 0` pointwise for all `n ≥ 1`.
-2. Master theorem `master_window_bound`: for any `f : ℕ → ℝ` with `0 ≤ f n` for `n ≥ 1` and
-   `f n / n = ∑ d ∈ n.divisors, c d / d` (`|c d| ≤ K`, `0 ≤ K`), for ALL `x : ℕ` with
-   `48 ≤ x` and ALL real `h ≥ F0 x`:
-     `#{n ∈ [1, ⌊x+h⌋] : x ≤ n + f n ≤ x + h} ≤ (25 + 3 * K) * h`.
-3. Explicit corollaries refuting clustering (`∀ h ≥ FUp(x)`, both `ℕ`- and `ℝ`-intervals):
-   - `erdos_122_totient` (`Nat.totient`)
-   - `erdos_122_sigma` (`ArithmeticFunction.sigma 1`)
-   - `erdos_122_dedekindPsi` (Dedekind `ψ`)
-   - `erdos_122_sigma_k` (`σ_k(n) / n^(k-1)`, `k ≥ 1`)
-4. Inverted-ratio closure (`Theorem 4`): for any monotone positive `F : ℕ → ℝ` with
-   `φ(n)/F(n) → 0` or `σ(n)/F(n) → 0` on density 1, `F x / x → ∞` and clustering fails
-   with asymptotic ratio `≤ 1` (`erdos_122_inverted_totient`, `erdos_122_inverted_sigma`).
--/
+@[expose] public section
 
 namespace Erdos122
 
@@ -909,7 +888,7 @@ lemma lemma5_overlap_le_12 {x : ℕ} (hx : 48 ≤ x) {h : ℝ}
       α ≤ ((x : ℝ) + h) / ((j : ℝ) * h) - 1 + 1 / (M x : ℝ))
   by_cases hS : S = ∅
   · rw [hS]; simp
-  · have hne : S.Nonempty := Finset.nonempty_iff_ne_empty.mpr hS
+  · have hne : S.Nonempty := Finset.ne_empty_iff_nonempty.mp hS
     set j1 := S.min' hne
     set j2 := S.max' hne
     have hj1 : j1 ∈ S := Finset.min'_mem S hne
@@ -1003,7 +982,7 @@ lemma card_residue_in_half_open_le {L : ℕ} (hL : 0 < L) {a h : ℝ} (hh : 0 �
       a ≤ (n : ℝ) ∧ (n : ℝ) < a + h ∧ n % L = r)
   by_cases hT : T = ∅
   · rw [hT]; simp; positivity
-  · have hne : T.Nonempty := Finset.nonempty_iff_ne_empty.mpr hT
+  · have hne : T.Nonempty := Finset.ne_empty_iff_nonempty.mp hT
     set u := T.min' hne
     set v := T.max' hne
     have hu := Finset.mem_filter.mp (Finset.min'_mem T hne)
@@ -1051,7 +1030,7 @@ noncomputable def countClosedPos (f : ℕ → ℝ) (x : ℕ) (h : ℝ) : ℕ :=
   ((Finset.Icc 1 (Nat.floor ((x : ℝ) + h))).filter (fun n : ℕ =>
     (x : ℝ) ≤ (n : ℝ) + f n ∧ (n : ℝ) + f n ≤ (x : ℝ) + h)).card
 
-theorem master_window_bound {f c : ℕ → ℝ} {K : ℝ} (hrep : HasBoundedDivisorRep f c K)
+theorem Proof.master_window_bound {f c : ℕ → ℝ} {K : ℝ} (hrep : HasBoundedDivisorRep f c K)
     {x : ℕ} (hx : 48 ≤ x) {h : ℝ} (hh : (F0 x : ℝ) ≤ h) :
     (countClosedPos f x h : ℝ) ≤ (25 + 3 * K) * h := by
   have hK := hrep.1
@@ -1304,7 +1283,7 @@ lemma not_clustersAtNat_of_rep {f c : ℕ → ℝ} {K : ℝ} (hrep : HasBoundedD
     have hr : (S.card : ℝ) ≤ (countClosedPos f x h : ℝ) + 1 := by exact_mod_cast hnat
     linarith
   have h24 : (24 : ℝ) ≤ h := le_trans (by exact_mod_cast (lemma3_bounds hx).1) hh0
-  have hbd := master_window_bound hrep hx hh0
+  have hbd := Proof.master_window_bound hrep hx hh0
   nlinarith
 
 lemma not_clustersAtReal_of_rep {f c : ℕ → ℝ} {K : ℝ} (hrep : HasBoundedDivisorRep f c K) :
@@ -1340,7 +1319,7 @@ lemma not_clustersAtReal_of_rep {f c : ℕ → ℝ} {K : ℝ} (hrep : HasBounded
       le_trans (Finset.card_le_card hsub) (Finset.card_insert_le _ _)
     have hr : (S.card : ℝ) ≤ (countClosedPos f x0 (h + 1) : ℝ) + 1 := by exact_mod_cast hnat
     linarith
-  have hbd := master_window_bound hrep hx0 hh0
+  have hbd := Proof.master_window_bound hrep hx0 hh0
   nlinarith
 
 /-! ## Section 7: Divisor representations & Theorem 2 / Corollary 3 -/
@@ -1538,7 +1517,7 @@ lemma dedekindPsi_rep :
     by_cases h : Squarefree d <;> simp [h]
 
 /-- Theorem 2(i): Erdős `#122` fails for Euler's totient `φ` under `∀ h ≥ FUp(x)`. -/
-theorem erdos_122_totient :
+theorem Proof.erdos_122_totient :
     Monotone FUp ∧
     Tendsto FUp atTop atTop ∧
     HasDensityOneDecay (fun n => (FUp n : ℝ) / (n.totient : ℝ)) ∧
@@ -1551,11 +1530,11 @@ theorem erdos_122_totient :
     fun x hx h hh => ?_,
     not_clustersAtNat_of_rep totient_rep,
     not_clustersAtReal_of_rep totient_rep⟩
-  have h := master_window_bound totient_rep hx (le_trans (by exact_mod_cast F0_le_FUp x) hh)
+  have h := Proof.master_window_bound totient_rep hx (le_trans (by exact_mod_cast F0_le_FUp x) hh)
   linarith
 
 /-- Theorem 2(ii): Erdős `#122` fails for `σ = σ_1` (with pointwise decay `FUp n / σ n → 0`). -/
-theorem erdos_122_sigma :
+theorem Proof.erdos_122_sigma :
     Monotone FUp ∧
     Tendsto FUp atTop atTop ∧
     Tendsto (fun n : ℕ => (FUp n : ℝ) / (σ 1 n : ℝ)) atTop (nhds 0) ∧
@@ -1573,11 +1552,11 @@ theorem erdos_122_sigma :
     fun x hx h hh => ?_,
     not_clustersAtNat_of_rep sigma_one_rep,
     not_clustersAtReal_of_rep sigma_one_rep⟩
-  have h := master_window_bound sigma_one_rep hx (le_trans (by exact_mod_cast F0_le_FUp x) hh)
+  have h := Proof.master_window_bound sigma_one_rep hx (le_trans (by exact_mod_cast F0_le_FUp x) hh)
   linarith
 
 /-- Corollary 3(a): Erdős `#122` fails for Dedekind's psi function `ψ`. -/
-theorem erdos_122_dedekindPsi :
+theorem Proof.erdos_122_dedekindPsi :
     Tendsto (fun n : ℕ => (FUp n : ℝ) / dedekindPsi n) atTop (nhds 0) ∧
     ¬ ClustersAtNat dedekindPsi FUp ∧
     ¬ ClustersAtReal dedekindPsi (fun x => (FUp (Nat.floor x) : ℝ)) := by
@@ -1594,7 +1573,7 @@ theorem erdos_122_dedekindPsi :
     not_clustersAtReal_of_rep dedekindPsi_rep⟩
 
 /-- Corollary 3(b): Erdős `#122` fails for `σ_k(n) / n^(k-1)` for every `k ≥ 1`. -/
-theorem erdos_122_sigma_k (k : ℕ) (hk : 1 ≤ k) :
+theorem Proof.erdos_122_sigma_k (k : ℕ) (hk : 1 ≤ k) :
     Tendsto (fun n : ℕ => (FUp n : ℝ) / normSigma k n) atTop (nhds 0) ∧
     ¬ ClustersAtNat (normSigma k) FUp ∧
     ¬ ClustersAtReal (normSigma k) (fun x => (FUp (Nat.floor x) : ℝ)) := by
@@ -1756,7 +1735,7 @@ lemma inverted_ratio_closure {f : ℕ → ℝ} {F : ℕ → ℝ}
   linarith
 
 /-- Theorem 4(i): inverted-ratio closure for Euler's totient `φ`. -/
-theorem erdos_122_inverted_totient {F : ℕ → ℝ} (hF_mono : Monotone F) (hF_pos : ∀ n, 0 < F n)
+theorem Proof.erdos_122_inverted_totient {F : ℕ → ℝ} (hF_mono : Monotone F) (hF_pos : ∀ n, 0 < F n)
     (hdec : HasDensityOneDecay (fun n => (n.totient : ℝ) / F n)) :
     Tendsto (fun x : ℕ => F x / (x : ℝ)) atTop atTop ∧
     ¬ ClustersAtReal (fun n => (n.totient : ℝ)) (fun x => F (Nat.floor x)) := by
@@ -1789,7 +1768,7 @@ theorem erdos_122_inverted_totient {F : ℕ → ℝ} (hF_mono : Monotone F) (hF_
   linarith [card_totient_gt_sixth X (by omega)]
 
 /-- Theorem 4(ii): inverted-ratio closure for `σ = σ_1`. -/
-theorem erdos_122_inverted_sigma {F : ℕ → ℝ} (hF_mono : Monotone F) (hF_pos : ∀ n, 0 < F n)
+theorem Proof.erdos_122_inverted_sigma {F : ℕ → ℝ} (hF_mono : Monotone F) (hF_pos : ∀ n, 0 < F n)
     (hdec : HasDensityOneDecay (fun n => (σ 1 n : ℝ) / F n)) :
     Tendsto (fun x : ℕ => F x / (x : ℝ)) atTop atTop ∧
     ¬ ClustersAtReal (fun n => (σ 1 n : ℝ)) (fun x => F (Nat.floor x)) := by
@@ -1821,12 +1800,5 @@ theorem erdos_122_inverted_sigma {F : ℕ → ℝ} (hF_mono : Monotone F) (hF_po
     linarith
   linarith
 
-#print axioms master_window_bound
-#print axioms erdos_122_totient
-#print axioms erdos_122_sigma
-#print axioms erdos_122_dedekindPsi
-#print axioms erdos_122_sigma_k
-#print axioms erdos_122_inverted_totient
-#print axioms erdos_122_inverted_sigma
 
 end Erdos122

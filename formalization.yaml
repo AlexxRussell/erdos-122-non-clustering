@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Non-clustering for the totient, divisor sums and bounded divisor convolutions
+  description: For a nonnegative arithmetic function f with f(n)/n equal to a divisor sum of c(d)/d
+    and |c(d)| ≤ K, at most (25 + 3K)h positive integers n satisfy x ≤ n + f(n) ≤ x + h for integer
+    x ≥ 48 and all real widths h above an explicit threshold. A nondecreasing, divergent threshold
+    rules out clustering for the totient and the sum of divisors in Erdős problem 122. Its ratio
+    to the totient tends to zero on a set of density one. For the sum of divisors, Dedekind psi
+    and normalized divisor power sums, convergence holds pointwise.
+  authors:
+    - Alexander J. D. Russell
+  responsible_maintainers:
+    - Alexander J. D. Russell
+  license: MIT
+
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11A25
+    - 11N37
+    - 11N64
+
+sources:
+  - title: Non-Clustering of n + phi(n), n + sigma(n), and Bounded-Convolution Arithmetic Functions
+    authors:
+      - Alexander J. D. Russell
+    id: https://doi.org/10.5281/zenodo.25758109
+    location: v1.0.0, Section 4, Theorems 4.1 to 4.3
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: The closed-window estimate starts at F0. The non-clustering conclusions use its running
+      maximum FUp at integer starts and FUp of the floor at real starts. The last two statements
+      treat the reversed ratio for a general positive monotone threshold.
+  - title: Erdős Problem 122
+    authors:
+      - Thomas F. Bloom
+    id: https://www.erdosproblems.com/122
+    location: Clustering of n + f(n) in wide intervals
+    type: other
+    relationship: background
+    note: The motivating question and the distinction between divisor counts and functions of
+      linear order.
+  - title: Problems in number theory
+    authors:
+      - Paul Erdős
+    id: https://www.erdosproblems.com/122
+    location: New Zealand Journal of Mathematics 26 (1997), pages 155 to 160
+    type: paper
+    relationship: background
+    note: Historical source as catalogued in the problem record.
+
+related_formalizations:
+  - id: https://github.com/AlexxRussell/erdos-122-non-clustering/tree/ed6bd305ba63ccb114b5af4ebe847f14779745be/lean
+    relationship: builds-on
+    note: One proof file provides the definitions and all seven proofs. The public theorem names
+      are retained in Solution.
+  - id: https://doi.org/10.5281/zenodo.25455737
+    relationship: independent
+    note: Positive clustering for the divisor count and number of distinct prime factors. The
+      present functions and conclusion differ.
+  - id: https://github.com/plasma-ai/erdos-122
+    relationship: independent
+    note: A density criterion for growing widths, without the same monotonicity and all-width
+      requirement.
+  - id: https://github.com/Dragons382/erdos122-signed-minimax
+    relationship: independent
+    note: Concentration rates for signed perturbations with a different choice of widths.
+
+status:
+  scope: The closed-window estimate starts at F0. The non-clustering conclusions use its running
+    maximum FUp at integer starts and FUp of the floor at real starts. The last two statements
+    treat the reversed ratio for a general positive monotone threshold.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Erdos122.master_window_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos122.erdos_122_totient
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos122.erdos_122_sigma
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos122.erdos_122_dedekindPsi
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos122.erdos_122_sigma_k
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos122.erdos_122_inverted_totient
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos122.erdos_122_inverted_sigma
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: Assistance with proof search, computation, drafting and Lean formalization for
+        the original paper.
+    - method: agent
+      models:
+        - OpenAI GPT-6
+      tool_setup: Lean 4.37.1 module migration, Mathlib compatibility, comparison of statements
+        and build checks.
+  notes: Alexander J. D. Russell directed the work and takes responsibility for the mathematics
+    and formalization. The source archive records the original verification.
+
+fidelity:
+  divergences: The closed count is restricted to positive indices. The open-interval predicates
+    include zero and use strict inequalities. The general classification of arithmetic functions
+    in problem 122 is outside the result.
+
+review:
+  status: self-assessed
+  notes: The statements and proof sources were checked against the published release. The Solution
+    is built independently of the Challenge. No external human peer review of this port is claimed.
+
+alignment:
+  statements:
+    - source: Theorem 4.1
+      lean: Erdos122.master_window_bound
+      module: Solution
+      status: proved
+      note: The coefficient bound K yields the uniform estimate (25 + 3K)h.
+    - source: Theorem 4.2, part 1
+      lean: Erdos122.erdos_122_totient
+      module: Solution
+      status: proved
+      note: Density-one decay relative to the totient, the bound 28h and both non-clustering tests.
+    - source: Theorem 4.2, part 2
+      lean: Erdos122.erdos_122_sigma
+      module: Solution
+      status: proved
+      note: Pointwise decay relative to the sum of divisors, the bound 28h and both non-clustering
+        tests.
+    - source: Theorem 4.2, part 3
+      lean: Erdos122.erdos_122_dedekindPsi
+      module: Solution
+      status: proved
+      note: Pointwise decay and non-clustering for Dedekind psi.
+    - source: Theorem 4.2, part 3
+      lean: Erdos122.erdos_122_sigma_k
+      module: Solution
+      status: proved
+      note: Pointwise decay and non-clustering for normalized divisor power sums at every positive
+        integer exponent.
+    - source: Theorem 4.3
+      lean: Erdos122.erdos_122_inverted_totient
+      module: Solution
+      status: proved
+      note: Density-one decay of the totient divided by F forces F(x)/x to diverge and prevents
+        clustering.
+    - source: Theorem 4.3
+      lean: Erdos122.erdos_122_inverted_sigma
+      module: Solution
+      status: proved
+      note: The reverse ratio for the divisor sum gives the same conclusions.

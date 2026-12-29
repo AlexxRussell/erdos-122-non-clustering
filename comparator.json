@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos122.master_window_bound",
+    "Erdos122.erdos_122_totient",
+    "Erdos122.erdos_122_sigma",
+    "Erdos122.erdos_122_dedekindPsi",
+    "Erdos122.erdos_122_sigma_k",
+    "Erdos122.erdos_122_inverted_totient",
+    "Erdos122.erdos_122_inverted_sigma"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
