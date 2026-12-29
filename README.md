@@ -1,6 +1,6 @@
 # Non-Clustering of $n + \varphi(n)$, $n + \sigma(n)$, and Bounded-Convolution Arithmetic Functions (Erdős Problem #122)
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0
+**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 · Zenodo DOI: [10.5281/zenodo.25758109](https://doi.org/10.5281/zenodo.25758109)
 
 [Paper (PDF)](paper/erdos122.pdf) · [LaTeX Source](paper/erdos122.tex) · [Lean 4 Formalization](lean/Erdos122.lean) · [Verification Receipt](lean/erdos122_receipt.json) · [Python Adversarial Checker](verify_122_complete.py) · [Zenodo Metadata](ZENODO_METADATA.json)
 
